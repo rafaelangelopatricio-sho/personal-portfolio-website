@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio showcasing IT operations, cloud data platform, automation, and technical support projects.">
+  <title>Portfolio | IT Operations & Cloud Data</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2e; --panel2: #17223a; --text: #edf2ff;
+      --muted: #a7b3cc; --accent: #79a9ff; --accent2: #79e0c3; --line: #263451;
+      --shadow: 0 18px 50px rgba(0,0,0,.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(11,16,32,.84); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover, .textlink:hover { color: var(--accent); }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 54px; align-items: center; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.06em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #081226; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card { background: linear-gradient(145deg, #1a2a49, #111a2d); border: 1px solid #314466; border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+    .hero-card .orb { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; background: #253b62; margin-bottom: 24px; }
+    .hero-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .hero-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .mini-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 22px; }
+    .stat { background: rgba(255,255,255,.04); padding: 14px; border-radius: 12px; }
+    .stat strong { display: block; font-size: 1.2rem; color: var(--accent2); }
+    .stat small { color: var(--muted); }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 650px; margin-bottom: 30px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.04em; margin: 8px 0 10px; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 24px; transition: .2s; }
+    .card:hover { transform: translateY(-4px); border-color: #4b6b9e; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--panel2); font-size: 1.25rem; }
+    .tag { color: var(--accent2); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    h3 { margin: 16px 0 8px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0 0 16px; font-size: .94rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span { font-size: .75rem; color: #c8d5ee; background: #1c2942; border: 1px solid #2b3c5b; padding: 5px 9px; border-radius: 99px; }
+    .skills { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .skill { padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+    .skill strong { display: block; margin-bottom: 5px; }
+    .skill span { color: var(--muted); font-size: .88rem; }
+    .timeline { border-left: 2px solid #38517a; margin-left: 8px; padding-left: 24px; }
+    .timeline-item { position: relative; padding: 0 0 24px; }
+    .timeline-item:before { content: ""; position: absolute; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; left: -30px; top: 8px; }
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 30px; background: linear-gradient(120deg,#172744,#121a2e); border: 1px solid #314466; border-radius: 20px; padding: 32px; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+    .textlink { color: var(--accent); font-weight: 700; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 70px 0 55px; gap: 30px; }
+      .grid, .skills { grid-template-columns: 1fr; }
+      .navlinks { gap: 12px; font-size: .8rem; }
+      .brand { font-size: .95rem; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 440px) { .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; } .wrap { width: min(100% - 28px, 1100px); } }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">RAFAEL ANGELO <span>PATRICIO</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="wrap" id="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">IT Operations · Cloud Data Platforms · Automation</div>
+        <h1>Building reliable systems.<br><span>Solving real problems.</span></h1>
+        <p class="lead">I work across IT operations and cloud data platforms, supporting data pipelines, analytics solutions, and automation. I enjoy turning technical challenges into dependable, practical solutions.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="orb">⌘</div>
+        <h3>Technical Support & Data Engineering</h3>
+        <p>Focused on platform reliability, incident troubleshooting, cloud services, and continuous improvement.</p>
+        <div class="mini-stats">
+          <div class="stat"><strong>Cloud</strong><small>Azure ecosystem</small></div>
+          <div class="stat"><strong>Data</strong><small>ETL & analytics</small></div>
+          <div class="stat"><strong>Ops</strong><small>Monitoring & support</small></div>
+          <div class="stat"><strong>Build</strong><small>Automation mindset</small></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">A little about me</div>
+        <h2>Connecting operations, data, and technology.</h2>
+        <p>I support and improve data-platform operations by investigating pipeline failures, validating data flows, coordinating technical resolutions, and helping analytics services run smoothly. My interests include cloud engineering, automation, and AI-assisted troubleshooting.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="tag">What I do</div><h3>Operate & troubleshoot</h3><p>Investigate incidents across data pipelines, integrations, dashboards, and cloud services; document root causes and resolutions clearly.</p></article>
+        <article class="card"><div class="tag">What I build toward</div><h3>Automate & improve</h3><p>Develop practical tools and workflows that reduce repetitive support tasks, speed up diagnosis, and improve operational visibility.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects & case studies</h2>
+        <p>These are portfolio-ready project summaries based on the kinds of solutions I work with. Replace the sample descriptions with public, approved details and add links to repositories or demos when available.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><div class="icon">⚙️</div><span class="tag">Data engineering</span></div>
+          <h3>Cloud ETL Pipeline Monitoring</h3>
+          <p>Designed an operational approach for monitoring scheduled data workflows, identifying failed activities, checking dependencies, and documenting recovery steps.</p>
+          <div class="chips"><span>Azure Data Factory</span><span>Databricks</span><span>SQL</span><span>Incident RCA</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="icon">📊</div><span class="tag">Analytics</span></div>
+          <h3>Power BI Refresh Reliability</h3>
+          <p>Investigated semantic model refresh issues, validated source connectivity and credentials, and supported configuration improvements for dependable refresh operations.</p>
+          <div class="chips"><span>Power BI</span><span>Databricks SQL</span><span>Serverless</span><span>Data validation</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="icon">🔄</div><span class="tag">Data integration</span></div>
+          <h3>Enterprise Data Replication Support</h3>
+          <p>Supported replication operations by reviewing task health, monitoring data movement, troubleshooting latency or failures, and coordinating controlled recovery activities.</p>
+          <div class="chips"><span>HVR</span><span>SAP</span><span>Kafka</span><span>Monitoring</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="icon">🤖</div><span class="tag">Automation / AI</span></div>
+          <h3>AI Operations Troubleshooting Assistant</h3>
+          <p>Concept for a web-based assistant that organizes troubleshooting playbooks, explains common errors, drafts incident updates, and guides repeatable diagnostic checks.</p>
+          <div class="chips"><span>AI Agent</span><span>Knowledge base</span><span>Workflow automation</span><span>Web app</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Capabilities</div><h2>Tools & technical skills</h2><p>A snapshot of the technologies and practices I use or am actively developing.</p></div>
+      <div class="skills">
+        <div class="skill"><strong>Cloud & data</strong><span>Microsoft Azure · Azure Data Factory · Azure Databricks · ADLS</span></div>
+        <div class="skill"><strong>Analytics</strong><span>Power BI · SQL · Data validation · Semantic models</span></div>
+        <div class="skill"><strong>Integration</strong><span>HVR · SAP data replication · Kafka fundamentals</span></div>
+        <div class="skill"><strong>Operations</strong><span>Incident management · RCA · Monitoring · Change support</span></div>
+        <div class="skill"><strong>Automation</strong><span>Python fundamentals · Workflow improvement · AI tools</span></div>
+        <div class="skill"><strong>Professional</strong><span>Technical documentation · Stakeholder communication · Troubleshooting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Professional development</div><h2>Learning & certifications</h2><p>Keep this section current as you complete training, certifications, and hands-on labs.</p></div>
+      <div class="timeline">
+          <div class="timeline-item"><strong>Microsoft Azure Fundamentals (AZ-900)</strong><div class="muted">Certification achieved</div></div>
+          <div class="timeline-item"><strong>Microsoft Azure Data Fundamentals (DP-900)</strong><div class="muted">Certification achieved</div></div>
+          <div class="timeline-item"><strong>Oracle Cloud Infrastructure Certified Architect Associate (1Z0-1072-26) </strong><div class="muted">Certification achieved</div></div>
+          <div class="timeline-item"><strong>Oracle AI Database Certified Foundations Associate (1Z0-1195-26) </strong><div class="muted">Certification achieved</div></div>
+          <div class="timeline-item"><strong>Oracle Cloud Infrastructure Certified AI Foundations Associate (1Z0-1122-26) </strong><div class="muted">Certification achieved</div></div>
+          <div class="timeline-item"><strong>Oracle Cloud Infrastructure Certified Foundations Associate (1Z0-1085-26) </strong><div class="muted">Certification achieved</div></div>
+          <div class="timeline-item"><strong>Microsoft Fabric Data Engineer Associate (DP-700) </strong><div class="muted">Ongoing learning and practical development</div></div>
+          <div class="timeline-item"><strong>Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2) </strong><div class="muted">Ongoing learning and practical development</div></div>
+          <div class="timeline-item"><strong>Oracle Agentic AI Foundations Associate (1Z0-1157-26) </strong><div class="muted">Ongoing learning and practical development</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div><div class="eyebrow">Let's connect</div><h2>Have a project or opportunity?</h2><p class="muted">I'm open to conversations about IT operations, cloud data platforms, automation, and technical support.</p></div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:rafaelangelopatricio@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/rafaelangelopatricio/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Rafael Angelo Patricio </div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
